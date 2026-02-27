@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1>Happy Birthday ✨</h1>
+<p>Sandyyyy!💖</p>
+
+<div class="slideshow-container">
+    <div class="slide"><img src="photo1.jpeg"></div>
+    <div class="slide"><img src="photo2.jpeg"></div>
+    <div class="slide"><img src="photo3.jpeg"></div>
+</div>
+
+<button onclick="showMessage()">Click Me</button>
+<button onclick="kingExit()">Leave Site 👑</button>
+
+<div class="message" id="msg">
+    I hope this year surprises you in the best possible way.  
+    You genuinely deserve good things. ✨  
+    <br><br>
+    And for gods sake stop ragebaiting mee,it drives me crazy!
+    <br><br>
+    You act all unbothered and leave me on delivered for hours,  
+    but somehow you're still the first person I text  
+    when the smallest inconvenience happens in my life.  
+    No matter how random or boring my yapping gets,  
+    you still listen. 
+    Even though i don't wanna say it.. but I’m really glad that you’re in my life.
+</div>
+<script>
+
+/* Slideshow */
+let slideIndex = 0;
+let slides = document.getElementsByClassName("slide");
+
+function showSlide(index) {
+    if (index >= slides.length) slideIndex = 0;
+    if (index < 0) slideIndex = slides.length - 1;
+
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    slides[slideIndex].style.display = "block";
+}
+
+setInterval(() => {
+    slideIndex++;
+    showSlide(slideIndex);
+}, 4000);
+
+showSlide(slideIndex);
+
+let fullText = ` I hope this year surprises you in the best possible way. ✨  
+    And for gods sake stop ragebaiting mee,it drives me crazy!
+    You act all unbothered and leave me on delivered for hours,  
+    but somehow you're still the first person I text when the smallest inconvenience happens in my life.  
+    No matter how random or boring my yapping gets, you still listen. 
+    Even though i don't wanna say it.. but I’m really blessed to have you in my life.
+`;
+
+let typingInterval;
+let isVisible = false;
+
+function showMessage() {
+    let msg = document.getElementById("msg");
+
+    if (isVisible) {
+        // Hide message
+        clearInterval(typingInterval);
+        msg.style.opacity = "0";
+        setTimeout(() => {
+            msg.style.display = "none";
+            msg.innerHTML = "";
+        }, 20);
+        isVisible = false;
+    } else {
+        // Show message
+        msg.style.display = "block";
+        msg.style.opacity = "1";
+        typeText(msg, fullText);
+        isVisible = true;
+    }
+}
+
+function typeText(element, text) {
+    let i = 0;
+    element.innerHTML = "";
+
+    typingInterval = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+
+        if (text.charAt(i) === "\n") {
+            element.innerHTML += "<br>";
+        }
+
+        i++;
+
+        if (i >= text.length) {
+            clearInterval(typingInterval);
+        }
+    }, 35); // typing speed (smaller = faster)
+}
+
+function kingExit() {
+    let overlay = document.createElement("div");
+    overlay.className = "king-overlay";
+
+    overlay.innerHTML = `
+        <img src="lebron.jpg">
+        <div class="king-text">👑 The King Blesses You 🏀✨🔥</div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    // Play song
+    let song = document.getElementById("kingSong");
+    song.volume = 0.8;
+    song.play();
+
+    // Floating emojis
+    for (let i = 0; i < 25; i++) {
+        let ball = document.createElement("div");
+        ball.className = "basketball";
+        ball.innerHTML = "🏀";
+        ball.style.left = Math.random() * 100 + "vw";
+        ball.style.fontSize = (Math.random() * 20 + 25) + "px";
+        ball.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        overlay.appendChild(ball);
+    }
+
+   setTimeout(() => {
+
+    // Remove LeBron image + king text
+    overlay.innerHTML = "";
+
+    // Create final box
+    let finalBox = document.createElement("div");
+    finalBox.className = "final-box";
+
+    finalBox.innerHTML = `
+        <img src="stephen.jpg">
+        <img src="allen.jpeg">
+        <div class="bye-text">Bye Kiddo! 👋✨</div>
+    `;
+
+    overlay.appendChild(finalBox);
+
+}, 20000);
+// Smooth fade out after 25 seconds
+setTimeout(() => {
+    document.body.classList.add("fade-out");
+}, 25000)
+}
+
+/* Background stars */
+let starsContainer = document.querySelector(".stars");
+
+for (let i = 0; i < 120; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+
+    let size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (Math.random() * 2 + 1.5) + "s";
+    star.style.animationDelay = (Math.random() * 3) + "s";
+
+    starsContainer.appendChild(star);
+}
+</script>
+<audio id="kingSong" src="man-on-the-lakers.mp3"></audio>
+
+</body>
+</html>
+
